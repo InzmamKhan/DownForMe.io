@@ -1,0 +1,466 @@
+:root {
+  --red: #FF0000;
+  --green: #00FF00;
+  --blue: #0000FF;
+  --black: #000000;
+  --cyan: #00FFFF;
+  --magenta: #FF00FF;
+  --surface: #0A0A0A;
+  --panel: #111111;
+  --border: rgba(255, 255, 255, 0.22);
+  --text-muted: #9CA3AF;
+  --text-bright: #F9FAFB;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Red and cyan copies of the glyphs offset sideways = the RGB split */
+.rgb-text {
+  color: #FFFFFF;
+  font-weight: 900;
+  text-shadow: -2px 0 var(--red), 2px 0 var(--cyan);
+  /* Split holds steady; channels swap in a brief burst every 3s */
+  animation: rgb-split 3s steps(1) infinite;
+}
+
+.button {
+  border: 1px solid #FFFFFF;
+  border-radius: 0;
+  padding: 1rem 2rem;
+  background: transparent;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-shadow: -1px 0 var(--red), 1px 0 var(--cyan);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+  animation: glitch 0.3s infinite;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  animation: none;
+}
+
+.button-report {
+  border-color: var(--red);
+  box-shadow: -2px 0 0 rgba(255, 0, 0, 0.45), 2px 0 0 rgba(0, 255, 255, 0.35);
+}
+
+.button-force {
+  border-color: var(--magenta);
+  box-shadow: -2px 0 0 rgba(255, 0, 255, 0.45), 2px 0 0 rgba(0, 255, 255, 0.35);
+}
+
+.button-secondary {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.85rem;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(45deg, var(--red), var(--green), var(--blue));
+  animation: flicker 4s steps(1) infinite;
+}
+
+/* Faint drifting scanlines on media only, never over text */
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
+  animation: scan 8s linear infinite;
+}
+
+@keyframes rgb-split {
+  0%, 100% { text-shadow: -2px 0 var(--red), 2px 0 var(--cyan); }
+  94% { text-shadow: 3px 0 var(--red), -3px 0 var(--cyan); }
+  97% { text-shadow: -2px 0 var(--red), 2px 0 var(--cyan); }
+}
+
+@keyframes scan {
+  to { background-position: 0 60px; }
+}
+
+/* Subtle noise flicker: two small dips per 4s, well under 3 flashes/s */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.92; }
+  52% { opacity: 1; }
+}
+
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); }
+  93% { transform: translate(-2px, 1px); }
+  97% { transform: translate(2px, -1px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Layout */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.home-page {
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.hero-banner {
+  width: 100%;
+  max-width: 760px;
+  height: 10px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-align: center;
+  word-break: break-word;
+}
+
+.hero-subtitle {
+  margin: 0;
+  max-width: 580px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.search-form {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.url-input {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  background: var(--black);
+  color: var(--text-bright);
+  border: 1px solid #FFFFFF;
+  border-radius: 0;
+  font-size: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.url-input::placeholder {
+  color: #6B7280;
+}
+
+.url-input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.url-input:disabled {
+  opacity: 0.6;
+}
+
+/* Result page */
+.result-shell {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand-link {
+  font-size: 1.65rem;
+  text-decoration: none;
+}
+
+.target-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.target-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.target-url {
+  color: var(--text-bright);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1rem;
+  word-break: break-all;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-bright);
+}
+
+.legend-row {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 3px;
+  display: inline-block;
+}
+
+.swatch-manual {
+  background: var(--magenta);
+}
+
+.swatch-system {
+  background: var(--cyan);
+}
+
+.graph-box {
+  width: 100%;
+  height: 320px;
+}
+
+.no-data-box {
+  width: 100%;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.no-data-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.no-data-sub {
+  margin: 0.65rem 0 0;
+  color: var(--text-muted);
+  max-width: 440px;
+}
+
+/* Status result */
+.status-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.status-copy {
+  flex: 1;
+  min-width: 240px;
+}
+
+.status-badge {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status-up {
+  color: var(--green);
+  text-shadow: -1px 0 var(--cyan), 1px 0 var(--black);
+}
+
+.status-down {
+  color: var(--red);
+  text-shadow: -1px 0 var(--magenta), 1px 0 var(--cyan);
+}
+
+.status-meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.status-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+}
+
+.report-feedback {
+  font-size: 0.85rem;
+  color: var(--cyan);
+  margin: 0;
+  text-align: right;
+}
+
+/* Error & notice banners */
+.banner {
+  width: 100%;
+  max-width: 720px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--red);
+  background: rgba(255, 0, 0, 0.08);
+  color: #FCA5A5;
+  font-size: 0.92rem;
+}
+
+.banner-full {
+  max-width: 100%;
+}
+
+.hint-text {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #6B7280;
+  text-align: center;
+}
+
+/* Skeletal loading */
+.skeleton {
+  background: linear-gradient(90deg, #161616 25%, #262626 50%, #161616 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-graph {
+  width: 100%;
+  height: 280px;
+}
+
+.skeleton-line {
+  height: 16px;
+  margin-bottom: 0.65rem;
+}
+
+.skeleton-line.short {
+  width: 38%;
+  height: 30px;
+}
+
+.skeleton-line.medium {
+  width: 68%;
+}
+
+.skeleton-button {
+  width: 210px;
+  height: 52px;
+}
+
+.vhs-strip {
+  width: 100%;
+  height: 4px;
+}
+
+@media (max-width: 640px) {
+  .search-form {
+    flex-direction: column;
+  }
+
+  .status-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .report-feedback {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rgb-text,
+  .button:hover,
+  .media,
+  .media::after,
+  .skeleton {
+    animation: none;
+  }
+}
